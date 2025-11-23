@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resultado - Pokedex Traduzida</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div id="result" class="result"></div>
+      <div class="search-row">
+        <input
+          id="pokemonInput"
+          class="search-input"
+          placeholder="Digite o nome ou ID do Pokémon..."
+        />
+        <button class="search-btn" onclick="buscar()">
+          <i class="fa-solid fa-search"></i>
+        </button>
+      </div>
+
+      <button class="back-btn " onclick="voltarIndex()">
+        <i class="fa-solid fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      // Função para voltar para a index.html
+      function voltarIndex() {
+        window.location.href = "index.html";
+      }
+
+      // Se houver resultado salvo no localStorage, exibe
+      document.addEventListener("DOMContentLoaded", function () {
+        const resultDiv = document.getElementById("result");
+        const resultadoSalvo = localStorage.getItem("resultadoPokemon");
+        if (resultadoSalvo) {
+          resultDiv.innerHTML = resultadoSalvo;
+        }
+        // Permite buscar ao pressionar Enter
+        const input = document.getElementById("pokemonInput");
+        if (input) {
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              buscar();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

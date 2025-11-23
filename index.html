@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pokedex Traduzida</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Pokedex com Tradução Automática</h1>
+
+
+    <div class="search-row">
+      <input id="pokemonInput" class="search-input" placeholder="Digite o nome ou ID do Pokémon...">
+      <button class="search-btn " onclick="buscar()"><i class="fa-solid fa-search"></i></button>
+    </div>
+
+    <div id="result" class="result search"></div>
+  </div>
+
+  <script src="script.js"></script>
+
+<script>
+  // Permite buscar ao pressionar Enter
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('pokemonInput');
+    if (input) {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          buscar();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
